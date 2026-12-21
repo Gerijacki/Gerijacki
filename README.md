@@ -16,8 +16,8 @@
 
 <!-- gen:snapshot:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=426e1e03">
-  <img alt="Profile snapshot" src="assets/stats-light.svg?v=426e1e03" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=7e84cc91">
+  <img alt="Profile snapshot" src="assets/stats-light.svg?v=7e84cc91" width="100%">
 </picture>
 <!-- gen:snapshot:end -->
 
