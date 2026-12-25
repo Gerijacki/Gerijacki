@@ -27,14 +27,41 @@ turn it into four empty commits a day.
 | :-- | :-- |
 | `src/config.ts` | Every tunable: palette, card sizes, featured repos, stack contents |
 | `src/github/` | The single GraphQL query, its types, and the API client |
-| `src/data/` | Pure transforms: contribution stats, language mix, project ranking |
-| `src/render/` | SVG primitives and one module per card |
+| `src/data/` | Pure transforms: contribution stats, language mix, project ranking, portfolio content |
+| `src/render/` | SVG primitives, one module per card, and `sections.ts` for the markdown tables and lists |
+| `data/portfolio.snapshot.json` | Last good copy of the portfolio content (committed, rewritten only by a live run) |
 | `src/markers.ts` | Region substitution into the template |
 | `src/build.ts` | Orchestration — the only place that knows about all of the above |
 | `src/index.ts` | CLI entry point and the Actions job summary |
 
 The data layer never imports the render layer, and neither imports `build.ts`. That is what
 keeps the cards testable without touching the network.
+
+## Portfolio content
+
+Project descriptions, the open-source list and the certificates come from the first-party JSON
+API of [gerardloriz.com](https://www.gerardloriz.com) (`/api/projects`, `/api/open-source`,
+`/api/certificates`), so the portfolio is edited in one place. GitHub supplies what happened to
+those projects: stars, language, releases, and the number of pull requests merged upstream,
+which is **computed** from a GitHub search and never copied from the site.
+
+Fetching your own site is not a third-party widget, and the cards stay self-contained SVGs.
+The rules that keep it safe:
+
+- **Fail-soft.** If the site is down, times out (10 s), or answers with a shape the validators
+  in `src/data/portfolio.ts` reject, the build uses `data/portfolio.snapshot.json` and writes a
+  warning to the job summary. It never fails because of the portfolio. With neither site nor
+  snapshot, the table falls back to the GitHub-ranked list and the open-source and
+  certificate sections show a placeholder.
+- **Only a live run writes the snapshot**, with a fixed key order, so a second run leaves the
+  tree clean. The snapshot keeps text and links only; image URLs are dropped.
+- **Counts degrade, they do not lie.** If the merged-PR search fails, the column and the total
+  are omitted rather than shown as zeros.
+- Experience, education and community are hand-written in `README.tpl.md`: the site has no API
+  for them.
+
+To test the outage path without touching the site, point the generator at a dead host:
+`PORTFOLIO_BASE_URL=http://127.0.0.1:9 npm run generate`.
 
 ## Adding a section
 
@@ -77,7 +104,7 @@ card. The terminal card's typing effect is built this way.
 
 | Workflow | Trigger | What it does |
 | :-- | :-- | :-- |
-| `readme.yml` | every 6h, manual, push to `main` | Regenerates and commits — only if something changed |
+| `readme.yml` | every 6h, manual, push to `main` | Regenerates and commits (README, cards and the portfolio snapshot) — only if something changed |
 | `release.yml` | daily, `v*` tag push, manual | Cuts a CalVer tag and publishes the release — only if the profile changed |
 | `ci.yml` | pull requests, push to `main` | Typecheck, tests, markdownlint, generator dry-run |
 | `security.yml` | push, PR, weekly | zizmor (workflow audit), CodeQL, OpenSSF Scorecard |

@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write # commit the regenerated README and cards back to the branch
+      contents: write # commit the regenerated README, cards and portfolio snapshot back to the branch
 
     steps:
       - name: Check out
@@ -57,7 +57,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          git add -A README.md assets
+          git add -A README.md assets data
 
           # A cron every 6h would otherwise land four empty commits a day and
           # inflate the very contribution graph this repo renders.

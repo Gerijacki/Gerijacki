@@ -1,15 +1,28 @@
 import { renderCard } from "./assets.js";
-import { LOGIN, REPO, SITE } from "./config.js";
+import { LOGIN, PORTFOLIO_API, PORTFOLIO_SNAPSHOT_FILE, REPO, SITE } from "./config.js";
 import { summariseContributions } from "./data/contributions.js";
 import { aggregateLanguages } from "./data/languages.js";
-import { selectProjects, type Project } from "./data/projects.js";
+import {
+  loadPortfolio,
+  nodeDeps,
+  parseGithubRepo,
+  serialisePortfolio,
+  type PortfolioSource,
+} from "./data/portfolio.js";
+import { selectPortfolioProjects, selectProjects } from "./data/projects.js";
 import { count, isoDay, renderDigest } from "./digest.js";
-import { fetchProfile, fetchTrafficViews, usage } from "./github/client.js";
+import {
+  fetchMergedPullRequests,
+  fetchProfile,
+  fetchTrafficViews,
+  usage,
+} from "./github/client.js";
 import { applySections } from "./markers.js";
 import { renderActivity } from "./render/activity.svg.js";
 import { renderHeatmap } from "./render/heatmap.svg.js";
 import { renderLanguages } from "./render/languages.svg.js";
 import { renderStack } from "./render/stack.svg.js";
+import { renderCertificates, renderOpenSource, renderProjects } from "./render/sections.js";
 import { renderStats, type Kpi } from "./render/stats.svg.js";
 import { renderTerminal } from "./render/terminal.svg.js";
 
@@ -23,6 +36,11 @@ export interface BuildResult {
     graphqlRemaining: number;
     contributions: number;
     projects: number;
+    openSource: number;
+    /** Where the portfolio content came from this run. */
+    portfolio: PortfolioSource;
+    /** Non-fatal problems, shown in the job summary so a degraded run is visible. */
+    warnings: string[];
     durationMs: number;
   };
 }
@@ -42,6 +60,7 @@ const WORKFLOWS = [
  */
 export async function build(template: string, now: Date): Promise<BuildResult> {
   const started = Date.now();
+  const warnings: string[] = [];
 
   const profile = await fetchProfile(now);
   const traffic = await fetchTrafficViews();
@@ -51,7 +70,30 @@ export async function build(template: string, now: Date): Promise<BuildResult> {
 
   const stats = summariseContributions(profile);
   const languages = aggregateLanguages(repos);
-  const projects = selectProjects(repos, now);
+  // GitHub-ranked list: drives "currently building", which is about recency, and is the
+  // fallback for the table when there is no portfolio content at all.
+  const ranked = selectProjects(repos, now);
+
+  const loaded = await loadPortfolio(
+    nodeDeps(process.cwd(), process.env["PORTFOLIO_BASE_URL"] ?? PORTFOLIO_API),
+  );
+  if (loaded.warning) {
+    warnings.push(loaded.warning);
+    console.warn(loaded.warning);
+  }
+  const { portfolio } = loaded;
+
+  const projects =
+    portfolio.projects.length > 0
+      ? selectPortfolioProjects(portfolio.projects, repos)
+      : ranked;
+
+  const upstream = portfolio.openSource.flatMap((contribution) => {
+    const repo = parseGithubRepo(contribution.url);
+    return repo ? [`${repo.owner}/${repo.repo}`] : [];
+  });
+  const merged = await fetchMergedPullRequests(upstream);
+  if (merged === null) warnings.push("merged pull request counts unavailable; column omitted");
   const totalStars = repos.reduce((sum, repo) => sum + repo.stargazerCount, 0);
 
   const kpis: Kpi[] = [
@@ -87,14 +129,20 @@ export async function build(template: string, now: Date): Promise<BuildResult> {
     for (const [file, content] of card.files) files.set(file, content);
   }
 
+  // Only a live response may rewrite the snapshot. Re-saving what was just read from it
+  // would be a no-op at best, and saving the empty fallback would erase the last good copy.
+  if (loaded.source === "live") files.set(PORTFOLIO_SNAPSHOT_FILE, serialisePortfolio(portfolio));
+
   const readme = applySections(template, {
     header: terminal!.markdown,
     snapshot: snapshot!.markdown,
-    focus: renderDigest(projects, stats, now),
+    focus: renderDigest(ranked, stats, now),
     activity: `${activity!.markdown}\n\n${heatmap!.markdown}`,
     stack: stack!.markdown,
     languages: languageCard!.markdown,
     projects: renderProjects(projects),
+    opensource: renderOpenSource(portfolio.openSource, merged),
+    certs: renderCertificates(portfolio.certificates),
     // The profile repo is in the query result even though it is excluded from the project
     // table, so the current release costs no extra request.
     buildinfo: renderBuildInfo(now, repos.find((repo) => repo.name === REPO)?.latestRelease ?? null),
@@ -110,31 +158,12 @@ export async function build(template: string, now: Date): Promise<BuildResult> {
       graphqlRemaining: usage.graphqlRemaining,
       contributions: stats.total,
       projects: projects.length,
+      openSource: portfolio.openSource.length,
+      portfolio: loaded.source,
+      warnings,
       durationMs: Date.now() - started,
     },
   };
-}
-
-function renderProjects(projects: Project[]): string {
-  if (projects.length === 0) return "_No public repositories to show yet._";
-
-  const rows = projects.map((project) => {
-    const description = project.description || "—";
-    const language = project.language ?? "—";
-    // An em dash rather than an empty cell: a blank between two pipes trips
-    // markdownlint's table-column-style rule and reads as a rendering glitch.
-    const topics =
-      project.topics.length > 0 ? project.topics.map((topic) => `\`${topic}\``).join(" ") : "—";
-    const stars = project.stars > 0 ? ` ⭐ ${project.stars}` : "";
-
-    return `| **[${project.name}](${project.url})**${stars} | ${description} | ${language} | ${topics} |`;
-  });
-
-  return [
-    "| Project | What it is | Language | Topics |",
-    "| :-- | :-- | :-- | :-- |",
-    ...rows,
-  ].join("\n");
 }
 
 /**

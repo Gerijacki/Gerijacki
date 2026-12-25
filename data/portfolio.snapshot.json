@@ -1,0 +1,392 @@
+{
+  "projects": [
+    {
+      "name": "mcp-guard",
+      "description": "Static security scanner for MCP (Model Context Protocol) servers written in Python, TypeScript, and Go. Detects command injection, path traversal, hardcoded secrets, tool poisoning, and prompt-injection risks in tool definitions before an AI agent acts on them. Ships as a single binary with text/JSON/SARIF output and a GitHub Action.",
+      "link": "https://github.com/Gerijacki/mcp-guard",
+      "technologies": [
+        "Go",
+        "CLI",
+        "Static Analysis",
+        "SARIF",
+        "GitHub Actions",
+        "MCP",
+        "Cybersecurity"
+      ]
+    },
+    {
+      "name": "AnonVeil",
+      "description": "A system-wide Tor kill switch for Arch and Debian: redirects every outbound TCP connection and DNS query through Tor via nftables, and fails closed (drops all traffic) if Tor goes down. Includes a live TUI dashboard, a panic lockdown, and boot-persistence support.",
+      "link": "https://github.com/Gerijacki/anonveil",
+      "technologies": [
+        "Rust",
+        "CLI",
+        "nftables",
+        "Tor",
+        "DNS Leak Protection",
+        "Privacy",
+        "Cybersecurity"
+      ]
+    },
+    {
+      "name": "SOC — Security Operations Center",
+      "description": "Containerized Security Operations Center pipeline: simulates attack scenarios (SSH brute force, suspicious commands, anomalous logins), runs detection rules with MITRE ATT&CK enrichment via RAG, visualizes alerts in Kibana and a 3D force graph, and triggers automated IP blocking — fully deployable in under 5 minutes with Docker Compose.",
+      "link": "https://github.com/Gerijacki/soc",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Docker Compose",
+        "Elasticsearch",
+        "Kibana",
+        "APScheduler",
+        "ChromaDB",
+        "Three.js",
+        "Filebeat",
+        "MITRE ATT&CK",
+        "Cybersecurity"
+      ]
+    },
+    {
+      "name": "WhereAreMyTokens",
+      "description": "Self-hosted analytics for Claude Code subscriptions: see where your tokens go, what they would cost on the API, and what to automate to spend less. Ships a React dashboard, a FastAPI backend, OpenTelemetry and Prometheus metrics, and prompt-caching insights, all deployable with Docker.",
+      "link": "https://github.com/Gerijacki/WhereAreMyTokens",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "React",
+        "Docker",
+        "OpenTelemetry",
+        "Prometheus",
+        "Claude Code",
+        "Analytics",
+        "Self-hosted"
+      ]
+    },
+    {
+      "name": "CredWeaver",
+      "description": "CredWeaver is a fast, profile-driven credential wordlist generator built for authorized penetration testing, CTF competitions, and security research.",
+      "link": "https://github.com/Gerijacki/credweaver",
+      "technologies": [
+        "Python",
+        "CLI",
+        "Typer",
+        "Jinja2",
+        "Pydantic",
+        "Docker",
+        "Pytest",
+        "Cybersecurity",
+        "Penetration Testing",
+        "Wordlist Generation",
+        "OSINT",
+        "CTF",
+        "Rust"
+      ]
+    },
+    {
+      "name": "Rans",
+      "description": "CLI tool for authenticated file and directory encryption using AES-256-GCM (NIST SP 800-38D). Each file receives a unique cryptographic nonce. Ships as a single portable binary with no runtime dependencies, cross-platform for Linux, macOS, and Windows.",
+      "link": "https://github.com/Gerijacki/rans",
+      "technologies": [
+        "Go",
+        "AES-256-GCM",
+        "Cryptography",
+        "CLI"
+      ]
+    },
+    {
+      "name": "C2 Command & Control Platform",
+      "description": "An educational Command & Control (C2) platform built to explore distributed architectures and real-time agent management. It includes a Laravel backend, Vue 3 SPA frontend, and a cross-platform Python agent with asynchronous communication and command execution.",
+      "link": "https://github.com/Gerijacki/C2",
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "Vue.js",
+        "Inertia.js",
+        "Tailwind CSS",
+        "MySQL",
+        "PostgreSQL",
+        "Python",
+        "REST API",
+        "Polling",
+        "Encryption"
+      ]
+    },
+    {
+      "name": "Thermal Print Service",
+      "description": "A self-hosted HTTP print server and web dashboard for 80 mm ESC/POS thermal receipt printers. Print text, receipts, images, Markdown, HTML, PDF, QR codes and barcodes from any app, with per-app API keys and permissions, sandboxed Jinja2 templates, a persistent job queue, HMAC-signed webhooks with SSRF protection, live status over SSE and Prometheus metrics. It is the service behind the real printer on my desk. Dockerised, with a dummy mode for development without hardware.",
+      "link": "https://github.com/Gerijacki/printer",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Docker",
+        "ESC/POS",
+        "SQLite",
+        "Prometheus",
+        "Jinja2",
+        "REST API"
+      ]
+    },
+    {
+      "name": "NewsDigest Bot",
+      "description": "Stateless, serverless bot that fetches the latest news from NewsAPI across configured topics every 6 hours via cron jobs, builds a formatted digest, and fans it out to Telegram and Discord. Includes a portfolio dashboard with manual trigger capability and a status API.",
+      "link": "https://github.com/Gerijacki/NewsDigestBot",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vercel",
+        "Cron Jobs",
+        "NewsAPI",
+        "Telegram Bot API",
+        "Discord Webhooks",
+        "Serverless",
+        "Vitest"
+      ]
+    },
+    {
+      "name": "Quantum Search",
+      "description": "Quantum Search is a distributed search engine inspired by Google's internal architecture. It features asynchronous crawling, a custom-built inverted index, and TF-IDF ranking, orchestrated through a scalable microservices architecture with Docker and Kubernetes.",
+      "link": "https://github.com/Gerijacki/QuantumSearch",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Redis",
+        "Docker",
+        "Docker Compose",
+        "Kubernetes",
+        "BeautifulSoup",
+        "httpx",
+        "TF-IDF",
+        "AsyncIO",
+        "Microservices"
+      ]
+    },
+    {
+      "name": "GameOfNeighborhoods",
+      "description": "24-hour hackathon project: immersive web application that leverages AI and open APIs to match users with their ideal Los Angeles neighborhood based on personality and lifestyle — all wrapped in a unique medieval-inspired aesthetic.",
+      "link": "https://github.com/DuckHats/UVLHackEPS2025",
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Vue.js",
+        "Tailwind CSS",
+        "Docker",
+        "Free API",
+        "AI",
+        "Facebook graph API"
+      ]
+    },
+    {
+      "name": "Stegnonfiles",
+      "description": "Stegnonfiles is a minimalist clone of AnonFiles. It allows anonymous file uploads and uses encryption to protect privacy.",
+      "link": "https://github.com/Gerijacki/stegnonfiles",
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Vue.js",
+        "Tailwind CSS",
+        "Docker"
+      ]
+    }
+  ],
+  "openSource": {
+    "contributions": [
+      {
+        "name": "OpenNHP/opennhp",
+        "description": "Lightweight, cryptography-powered zero-trust toolkit — the reference implementation of the CSA Network-infrastructure Hiding Protocol (NHP).",
+        "link": "https://github.com/OpenNHP/opennhp",
+        "language": "Go"
+      },
+      {
+        "name": "projectdiscovery/subfinder",
+        "description": "Fast passive subdomain enumeration tool, widely used by penetration testers and bug bounty hunters.",
+        "link": "https://github.com/projectdiscovery/subfinder",
+        "language": "Go"
+      },
+      {
+        "name": "onionshare/onionshare",
+        "description": "Securely and anonymously share files, host websites, and chat with friends using the Tor network.",
+        "link": "https://github.com/onionshare/onionshare",
+        "language": "Python"
+      },
+      {
+        "name": "pi-hole/pi-hole",
+        "description": "Network-wide ad and tracker blocking via a DNS sinkhole, running on a Raspberry Pi or any Linux machine.",
+        "link": "https://github.com/pi-hole/pi-hole",
+        "language": "Shell"
+      },
+      {
+        "name": "flipperdevices/flipper-application-catalog",
+        "description": "Official catalog of community-developed apps for the Flipper Zero multi-tool device.",
+        "link": "https://github.com/flipperdevices/flipper-application-catalog",
+        "language": "YAML"
+      }
+    ]
+  },
+  "certificates": [
+    {
+      "name": "Claude 101",
+      "issuer": "Anthropic",
+      "issueDate": "August 2026",
+      "credentialUrl": "https://verify.skilljar.com/c/2feuc9oxupj8"
+    },
+    {
+      "name": "DevOps Fundamentals Certification Preparation",
+      "issuer": "EIGP",
+      "issueDate": "July 2026",
+      "credentialUrl": null
+    },
+    {
+      "name": "Claude code in action",
+      "issuer": "Anthropic",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://verify.skilljar.com/c/xzi8if2nif5a"
+    },
+    {
+      "name": "Cybersecurity Fundamentals",
+      "issuer": "IBM",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://www.credly.com/earner/earned/badge/6fa346b8-e7e8-4d1d-b640-fbb8172f2261"
+    },
+    {
+      "name": "Security, compliance and governance for AI solutions",
+      "issuer": "Amazon Web Services",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://skillbuilder.aws/learn/YFACXFGBSJ/security-compliance-and-governance-for-ai-solutions/YZTVAG8P4Q"
+    },
+    {
+      "name": "Introduction to DevSecOps for Managers",
+      "issuer": "The Linux Foundation",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://www.credly.com/earner/earned/badge/1d6b5c5a-f9ab-49c8-9e43-36c9b81521f0"
+    },
+    {
+      "name": "Prompt Engineering with Amazon Q Developer",
+      "issuer": "Amazon Web Services",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://skillbuilder.aws/learn/ZUNND14QN5/prompt-engineering-with-amazon-q-developer/68JYU7ZJ6V"
+    },
+    {
+      "name": "Machine Learning Essentials for Business and Technical Decision Makers",
+      "issuer": "Amazon Web Services",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://skillbuilder.aws/learn/BS7FAJ9AG5/machine-learning-essentials-for-business-and-technical-decision-makers/HF6GBX1XEM"
+    },
+    {
+      "name": "AWS Security Fundamentals",
+      "issuer": "Amazon Web Services",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://skillbuilder.aws/learn/S2N5PM41ZK/aws-security-fundamentals/E71QQGTCRZ"
+    },
+    {
+      "name": "Automate Generative AI workflows using Amazon Bedrock Flows",
+      "issuer": "Amazon Web Services",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://skillbuilder.aws/learn/1X5SD9Y9S1/automate-generative-ai-workflows-using-amazon-bedrock-flows/KC3VFCRS2Z"
+    },
+    {
+      "name": "AWS Well-Architected Foundations",
+      "issuer": "Amazon Web Services",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://skillbuilder.aws/learn/U89MJTNSM8/aws-wellarchitected-foundations/RCY5NFM8R9"
+    },
+    {
+      "name": "Authentication and Authorization for Web/API",
+      "issuer": "The Linux Foundation",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://www.credly.com/earner/earned/badge/4393f699-6628-4989-bd5c-f2f85753b212"
+    },
+    {
+      "name": "Cybersecurity Essentials",
+      "issuer": "The Linux Foundation",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://www.credly.com/earner/earned/badge/d79574ef-754c-4473-9f37-684497c1e9de"
+    },
+    {
+      "name": "Introduction to GitOps",
+      "issuer": "The Linux Foundation",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://www.credly.com/earner/earned/badge/c0235b09-4711-4faa-b594-e5667d28166c"
+    },
+    {
+      "name": "Network Defense",
+      "issuer": "Cisco",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://www.credly.com/earner/earned/badge/d5b258c8-4b1c-42a9-8818-df6bbc5ca074"
+    },
+    {
+      "name": "Cyber Threat Management",
+      "issuer": "Cisco",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://www.credly.com/earner/earned/badge/10cd0564-93bd-4c81-a1d9-7e70637ea71c"
+    },
+    {
+      "name": "Ethical Hacker",
+      "issuer": "Cisco",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://www.credly.com/earner/earned/badge/c23ab9db-511b-4d8a-92fc-96a46eabc715"
+    },
+    {
+      "name": "Introduction to Data Science",
+      "issuer": "Cisco",
+      "issueDate": "January 2026",
+      "credentialUrl": "https://www.credly.com/earner/earned/badge/1da1c668-137f-4f3a-b691-6e36efb2d4a9"
+    },
+    {
+      "name": "Introduction to Cybersecurity",
+      "issuer": "Cisco",
+      "issueDate": "December 2025",
+      "credentialUrl": "https://www.credly.com/badges/20bba1f9-13bc-480a-95ba-ad57a63942a2"
+    },
+    {
+      "name": "Introduction to Modern AI",
+      "issuer": "Cisco",
+      "issueDate": "December 2025",
+      "credentialUrl": "https://www.credly.com/badges/44f1ad43-d33a-4d7c-aac9-14d9d5a0d6ee"
+    },
+    {
+      "name": "Introduction to Cyber Security",
+      "issuer": "TryHackMe",
+      "issueDate": "June 2023",
+      "credentialUrl": "https://tryhackme.com/certificate/THM-EDWQXPLVCS"
+    },
+    {
+      "name": "Pre Security Certificate",
+      "issuer": "TryHackMe",
+      "issueDate": "March 2026",
+      "credentialUrl": "https://tryhackme.com/certificate/THM-KW4ONWD3QS"
+    },
+    {
+      "name": "CyberAgent – Module 1: Introduction to Cyber Security",
+      "issuer": "CyberAgent",
+      "issueDate": "2025",
+      "credentialUrl": null
+    },
+    {
+      "name": "CyberAgent – Module 2: Cyber Threat & Risk Management",
+      "issuer": "CyberAgent",
+      "issueDate": "2025",
+      "credentialUrl": null
+    },
+    {
+      "name": "CyberAgent – Module 3: Data Protection & Privacy",
+      "issuer": "CyberAgent",
+      "issueDate": "2025",
+      "credentialUrl": null
+    },
+    {
+      "name": "CyberAgent – Module 4: Incident Response & Resilience",
+      "issuer": "CyberAgent",
+      "issueDate": "2025",
+      "credentialUrl": null
+    },
+    {
+      "name": "CyberAgent Programme – Completion Certificate",
+      "issuer": "Vilnius University",
+      "issueDate": "2025",
+      "credentialUrl": null
+    }
+  ]
+}

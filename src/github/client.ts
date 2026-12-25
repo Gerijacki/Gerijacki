@@ -3,7 +3,7 @@ import { Octokit } from "@octokit/rest";
 import { RequestError } from "@octokit/request-error";
 
 import { LOGIN, REPO } from "../config.js";
-import { ACTIVITY_QUERY, PROFILE_QUERY } from "./queries.js";
+import { ACTIVITY_QUERY, mergedPullRequestsQuery, PROFILE_QUERY } from "./queries.js";
 import type { ActivityQueryResult, ProfileQueryResult } from "./types.js";
 
 const USER_AGENT = "gerijacki-profile-generator";
@@ -137,5 +137,48 @@ export async function fetchTrafficViews(): Promise<{ views: number; uniques: num
       return null;
     }
     throw error;
+  }
+}
+
+/**
+ * Pull requests the account has had merged into each given `owner/repo`.
+ *
+ * The count is the point of the open-source section, so it is computed here rather than
+ * copied from the portfolio. Like the traffic KPI it degrades instead of failing: a search
+ * hiccup returns `null` and the table simply omits the column.
+ */
+export async function fetchMergedPullRequests(
+  repos: string[],
+): Promise<Map<string, number> | null> {
+  if (repos.length === 0) return new Map();
+
+  const client = graphql.defaults({
+    headers: { authorization: `token ${token()}`, "user-agent": USER_AGENT },
+  });
+
+  const variables = Object.fromEntries(
+    repos.map((repo, i) => [`q${i}`, `is:pr is:merged author:${LOGIN} repo:${repo}`]),
+  );
+
+  try {
+    const result = await withRetry("merged pull requests", () =>
+      client<Record<string, unknown>>(mergedPullRequestsQuery(repos.length), variables),
+    );
+
+    const rate = result["rateLimit"] as { cost: number; remaining: number } | undefined;
+    if (rate) {
+      usage.graphqlCost += rate.cost;
+      usage.graphqlRemaining = rate.remaining;
+    }
+
+    return new Map(
+      repos.map((repo, i) => [
+        repo,
+        (result[`r${i}`] as { issueCount: number } | undefined)?.issueCount ?? 0,
+      ]),
+    );
+  } catch (error) {
+    console.warn(`merged pull request counts unavailable (${describe(error)}) — omitting them`);
+    return null;
   }
 }

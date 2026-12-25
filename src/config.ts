@@ -11,6 +11,18 @@ export const REPO = "Gerijacki";
 export const SITE = "https://www.gerardloriz.com";
 
 /**
+ * First-party JSON API of the portfolio. Overridable with `PORTFOLIO_BASE_URL`, which is how
+ * the outage path is exercised without taking the real site down.
+ */
+export const PORTFOLIO_API = "https://www.gerardloriz.com";
+
+/**
+ * Last good copy of what the portfolio served. Committed, so a build while the site is
+ * unreachable still renders the same sections instead of failing or blanking them.
+ */
+export const PORTFOLIO_SNAPSHOT_FILE = "data/portfolio.snapshot.json";
+
+/**
  * Repos never shown in the "selected work" section, even if they score well.
  * Forks are excluded automatically by the GraphQL query; this is for owned repos
  * that just aren't worth surfacing.
@@ -25,8 +37,14 @@ export const EXCLUDED_REPOS = new Set<string>([
  */
 export const FEATURED_REPOS: string[] = ["soc", "BreachMap", "credweaver", "Orgit", "rans"];
 
-/** How many projects the generated table shows. */
+/** How many projects the table shows when it is built from GitHub alone (portfolio unavailable). */
 export const PROJECT_COUNT = 6;
+
+/** How many portfolio projects the table shows, in the portfolio's own order. */
+export const PORTFOLIO_PROJECT_COUNT = 8;
+
+/** Certificates listed in the README, newest first as the portfolio orders them. */
+export const CERTIFICATE_COUNT = 6;
 
 /** How many languages the bar shows before collapsing the rest into "Other". */
 export const LANGUAGE_COUNT = 8;
@@ -128,6 +146,7 @@ export const STACK: { group: string; items: { name: string; color: string }[] }[
       { name: "Python", color: "#3776AB" },
       { name: "TypeScript", color: "#3178C6" },
       { name: "Go", color: "#00ADD8" },
+      { name: "Rust", color: "#B7410E" },
       { name: "PHP", color: "#777BB4" },
       { name: "C", color: "#A8B9CC" },
       { name: "Bash", color: "#4EAA25" },
@@ -142,6 +161,18 @@ export const STACK: { group: string; items: { name: string; color: string }[] }[
       { name: "MySQL", color: "#4479A1" },
       { name: "PostgreSQL", color: "#4169E1" },
       { name: "Redis", color: "#DC382D" },
+      { name: "MongoDB", color: "#47A248" },
+    ],
+  },
+  {
+    group: "AI",
+    items: [
+      { name: "RAG", color: "#7C5CD0" },
+      { name: "MCP", color: "#D97757" },
+      { name: "Claude", color: "#D97757" },
+      { name: "Qdrant", color: "#DC244C" },
+      { name: "ChromaDB", color: "#B8860B" },
+      { name: "Ollama", color: "#5B5B66" },
     ],
   },
   {
@@ -158,6 +189,7 @@ export const STACK: { group: string; items: { name: string; color: string }[] }[
   {
     group: "SECURITY",
     items: [
+      { name: "Semgrep", color: "#1F8A70" },
       { name: "Wazuh", color: "#3B7DDD" },
       { name: "Suricata", color: "#E8483F" },
       { name: "Burp Suite", color: "#FF6633" },
@@ -172,7 +204,10 @@ export const STACK: { group: string; items: { name: string; color: string }[] }[
 export const TERMINAL_LINES: { prompt: string; output: string[] }[] = [
   {
     prompt: "whoami",
-    output: ["Gerard Loriz — Backend Developer · Cybersecurity · AI", "Barcelona, ES"],
+    output: [
+      "Gerard Loriz — Backend engineer → AppSec & AI/LLM security",
+      "Barcelona, ES · open-source contributor",
+    ],
   },
   {
     prompt: "cat principles.txt",
