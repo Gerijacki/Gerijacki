@@ -100,8 +100,8 @@
 
 <!-- gen:languages:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=d30942e8">
-  <img alt="Language mix across owned repositories" src="assets/languages-light.svg?v=d30942e8" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=9aec6834">
+  <img alt="Language mix across owned repositories" src="assets/languages-light.svg?v=9aec6834" width="100%">
 </picture>
 <!-- gen:languages:end -->
 
