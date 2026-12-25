@@ -150,9 +150,15 @@ async function writeSummary(
     `| GraphQL cost / remaining | ${stats.graphqlCost} / ${stats.graphqlRemaining} |`,
     `| Contributions (12 mo) | ${stats.contributions} |`,
     `| Projects listed | ${stats.projects} |`,
+    `| Open-source projects | ${stats.openSource} |`,
+    `| Portfolio content | ${stats.portfolio} |`,
     `| Duration | ${(stats.durationMs / 1000).toFixed(1)}s |`,
     "",
   ];
+
+  if (stats.warnings.length > 0) {
+    lines.push("> [!WARNING]", ...stats.warnings.map((warning) => `> ${warning}`), "");
+  }
 
   if (changed.length > 0) {
     lines.push("<details><summary>Changed files</summary>", "");

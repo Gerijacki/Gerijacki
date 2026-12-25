@@ -1,5 +1,12 @@
-import { EXCLUDED_REPOS, FEATURED_REPOS, PROJECT_COUNT } from "../config.js";
+import {
+  EXCLUDED_REPOS,
+  FEATURED_REPOS,
+  LOGIN,
+  PORTFOLIO_PROJECT_COUNT,
+  PROJECT_COUNT,
+} from "../config.js";
 import type { RepoNode } from "../github/types.js";
+import { parseGithubRepo, summarise, type PortfolioProject } from "./portfolio.js";
 
 export interface Project {
   name: string;
@@ -63,4 +70,51 @@ function toProject(repo: RepoNode): Project {
     pushedAt: repo.pushedAt,
     release: repo.latestRelease ? { tag: repo.latestRelease.tagName, url: repo.latestRelease.url } : null,
   };
+}
+
+/**
+ * The "selected work" list when the portfolio is the editor.
+ *
+ * Order, wording and technologies come from the portfolio; stars, language and releases are
+ * joined in from GitHub by repository name. A project that points at one of this account's
+ * own repositories which is not public (so absent from `repos`) is dropped rather than
+ * linked to a 404. Projects hosted under another owner, such as a hackathon team's
+ * organisation, are kept: they are public and simply have no GitHub data to join.
+ */
+export function selectPortfolioProjects(
+  projects: PortfolioProject[],
+  repos: RepoNode[],
+  limit: number = PORTFOLIO_PROJECT_COUNT,
+): Project[] {
+  const byName = new Map(repos.map((repo) => [repo.name.toLowerCase(), repo]));
+  const out: Project[] = [];
+
+  for (const project of projects) {
+    const target = parseGithubRepo(project.url);
+    if (!target) continue;
+
+    const owned = target.owner.toLowerCase() === LOGIN.toLowerCase();
+    const repo = owned ? byName.get(target.repo.toLowerCase()) : undefined;
+    if (owned && !repo) continue;
+
+    out.push({
+      name: project.name,
+      description: summarise(project.description),
+      url: project.url,
+      language: repo?.primaryLanguage?.name ?? null,
+      languageColor: repo?.primaryLanguage?.color ?? null,
+      stars: repo?.stargazerCount ?? 0,
+      // The language already has its own column; repeating it as the first topic wastes a slot.
+      topics: project.technologies
+        .filter((tech) => tech !== (repo?.primaryLanguage?.name ?? null))
+        .slice(0, 4),
+      pushedAt: repo?.pushedAt ?? "",
+      release: repo?.latestRelease
+        ? { tag: repo.latestRelease.tagName, url: repo.latestRelease.url }
+        : null,
+    });
+    if (out.length === limit) break;
+  }
+
+  return out;
 }

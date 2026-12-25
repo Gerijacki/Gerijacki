@@ -154,3 +154,20 @@ export const PROFILE_QUERY = /* GraphQL */ `
     }
   }
 `;
+
+/**
+ * Merged pull requests by one author, one aliased `search` per upstream repository.
+ *
+ * Built per call because the repository list comes from the portfolio and its length is not
+ * known in advance. Each repo is passed as a GraphQL *variable* rather than spliced into the
+ * query text, so a name from an outside source can never alter the query itself.
+ */
+export function mergedPullRequestsQuery(count: number): string {
+  const variables = Array.from({ length: count }, (_, i) => `$q${i}: String!`).join(", ");
+  const fields = Array.from(
+    { length: count },
+    (_, i) => `    r${i}: search(query: $q${i}, type: ISSUE, first: 1) {\n      issueCount\n    }`,
+  ).join("\n");
+
+  return `query MergedPullRequests(${variables}) {\n  rateLimit {\n    cost\n    remaining\n  }\n${fields}\n}\n`;
+}
