@@ -16,8 +16,8 @@
 
 <!-- gen:snapshot:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=6acc6f1e">
-  <img alt="Profile snapshot" src="assets/stats-light.svg?v=6acc6f1e" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=ee073685">
+  <img alt="Profile snapshot" src="assets/stats-light.svg?v=ee073685" width="100%">
 </picture>
 <!-- gen:snapshot:end -->
 
@@ -43,7 +43,7 @@
 <!-- gen:focus:start -->
 - **[WhereAreMyTokens](https://github.com/Gerijacki/WhereAreMyTokens)** `Python` — Self-hosted analytics for Claude Code subscriptions: see where your tokens go, what they'd cost on the API, and what to automate to spend less. · latest `v0.4.0`
 
-<sub>334 commits · 40 pull requests · 1 review · 3 issues · 16 repositories created, last 12 months.</sub>
+<sub>355 commits · 50 pull requests · 1 review · 3 issues · 16 repositories created, last 12 months.</sub>
 <!-- gen:focus:end -->
 
 ### selected work
@@ -88,20 +88,20 @@
 
 <!-- gen:activity:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=61182f3f">
-  <img alt="Contribution activity, last 12 months" src="assets/activity-light.svg?v=61182f3f" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=2324dd13">
+  <img alt="Contribution activity, last 12 months" src="assets/activity-light.svg?v=2324dd13" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg?v=aab57d0c">
-  <img alt="Commit calendar, last 12 months" src="assets/heatmap-light.svg?v=aab57d0c" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg?v=ce56f82d">
+  <img alt="Commit calendar, last 12 months" src="assets/heatmap-light.svg?v=ce56f82d" width="100%">
 </picture>
 <!-- gen:activity:end -->
 
 <!-- gen:languages:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=1b696b94">
-  <img alt="Language mix across owned repositories" src="assets/languages-light.svg?v=1b696b94" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=cd600d8a">
+  <img alt="Language mix across owned repositories" src="assets/languages-light.svg?v=cd600d8a" width="100%">
 </picture>
 <!-- gen:languages:end -->
 
