@@ -16,8 +16,8 @@
 
 <!-- gen:snapshot:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=776d7977">
-  <img alt="Profile snapshot" src="assets/stats-light.svg?v=776d7977" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=d8657edb">
+  <img alt="Profile snapshot" src="assets/stats-light.svg?v=d8657edb" width="100%">
 </picture>
 <!-- gen:snapshot:end -->
 
@@ -43,7 +43,7 @@
 <!-- gen:focus:start -->
 - **[WhereAreMyTokens](https://github.com/Gerijacki/WhereAreMyTokens)** `Python` — Self-hosted analytics for Claude Code subscriptions: see where your tokens go, what they'd cost on the API, and what to automate to spend less. · latest `v0.4.0`
 
-<sub>377 commits · 60 pull requests · 1 review · 3 issues · 16 repositories created, last 12 months.</sub>
+<sub>381 commits · 62 pull requests · 1 review · 3 issues · 16 repositories created, last 12 months.</sub>
 <!-- gen:focus:end -->
 
 ### selected work
@@ -88,13 +88,13 @@
 
 <!-- gen:activity:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=f658ffd7">
-  <img alt="Contribution activity, last 12 months" src="assets/activity-light.svg?v=f658ffd7" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=daa24c6a">
+  <img alt="Contribution activity, last 12 months" src="assets/activity-light.svg?v=daa24c6a" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg?v=ac390162">
-  <img alt="Commit calendar, last 12 months" src="assets/heatmap-light.svg?v=ac390162" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg?v=bb229f65">
+  <img alt="Commit calendar, last 12 months" src="assets/heatmap-light.svg?v=bb229f65" width="100%">
 </picture>
 <!-- gen:activity:end -->
 
