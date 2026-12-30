@@ -64,12 +64,12 @@
 ### open source
 
 <!-- gen:opensource:start -->
-**15 merged pull requests** across 5 upstream projects.
+**16 merged pull requests** across 5 upstream projects.
 
 | Project | What it is | Language | Merged PRs |
 | :-- | :-- | :-- | --: |
 | **[OpenNHP/opennhp](https://github.com/OpenNHP/opennhp)** | Lightweight, cryptography-powered zero-trust toolkit — the reference implementation of the CSA… | Go | 6 |
-| **[pi-hole/pi-hole](https://github.com/pi-hole/pi-hole)** | Network-wide ad and tracker blocking via a DNS sinkhole, running on a Raspberry Pi or any Linux machine | Shell | 3 |
+| **[pi-hole/pi-hole](https://github.com/pi-hole/pi-hole)** | Network-wide ad and tracker blocking via a DNS sinkhole, running on a Raspberry Pi or any Linux machine | Shell | 4 |
 | **[projectdiscovery/subfinder](https://github.com/projectdiscovery/subfinder)** | Fast passive subdomain enumeration tool, widely used by penetration testers and bug bounty hunters | Go | 3 |
 | **[onionshare/onionshare](https://github.com/onionshare/onionshare)** | Securely and anonymously share files, host websites, and chat with friends using the Tor network | Python | 2 |
 | **[flipperdevices/flipper-application-catalog](https://github.com/flipperdevices/flipper-application-catalog)** | Official catalog of community-developed apps for the Flipper Zero multi-tool device | YAML | 1 |
@@ -88,13 +88,13 @@
 
 <!-- gen:activity:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=de7d3e59">
-  <img alt="Contribution activity, last 12 months" src="assets/activity-light.svg?v=de7d3e59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=7ec34086">
+  <img alt="Contribution activity, last 12 months" src="assets/activity-light.svg?v=7ec34086" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg?v=4dfb5213">
-  <img alt="Commit calendar, last 12 months" src="assets/heatmap-light.svg?v=4dfb5213" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg?v=f4b010a3">
+  <img alt="Commit calendar, last 12 months" src="assets/heatmap-light.svg?v=f4b010a3" width="100%">
 </picture>
 <!-- gen:activity:end -->
 
@@ -166,7 +166,7 @@
 
 [![build](https://github.com/Gerijacki/Gerijacki/actions/workflows/readme.yml/badge.svg)](https://github.com/Gerijacki/Gerijacki/actions/workflows/readme.yml) [![ci](https://github.com/Gerijacki/Gerijacki/actions/workflows/ci.yml/badge.svg)](https://github.com/Gerijacki/Gerijacki/actions/workflows/ci.yml) [![security](https://github.com/Gerijacki/Gerijacki/actions/workflows/security.yml/badge.svg)](https://github.com/Gerijacki/Gerijacki/actions/workflows/security.yml) [![health](https://github.com/Gerijacki/Gerijacki/actions/workflows/health.yml/badge.svg)](https://github.com/Gerijacki/Gerijacki/actions/workflows/health.yml)
 
-<sub>This page is a build artefact. Every card above is an SVG generated from the GitHub API by <a href="https://github.com/Gerijacki/Gerijacki/tree/main/src">this repository's own generator</a> and committed by <a href="https://github.com/Gerijacki/Gerijacki/blob/main/.github/workflows/readme.yml">a scheduled workflow</a> — no third-party widget services. Last generated 2026-12-29. Latest release <a href="https://github.com/Gerijacki/Gerijacki/releases/tag/v2026.12.29">v2026.12.29</a> (2026-12-29). More at <a href="https://www.gerardloriz.com">gerardloriz.com</a>.</sub>
+<sub>This page is a build artefact. Every card above is an SVG generated from the GitHub API by <a href="https://github.com/Gerijacki/Gerijacki/tree/main/src">this repository's own generator</a> and committed by <a href="https://github.com/Gerijacki/Gerijacki/blob/main/.github/workflows/readme.yml">a scheduled workflow</a> — no third-party widget services. Last generated 2026-12-30. Latest release <a href="https://github.com/Gerijacki/Gerijacki/releases/tag/v2026.12.29">v2026.12.29</a> (2026-12-29). More at <a href="https://www.gerardloriz.com">gerardloriz.com</a>.</sub>
 
 </div>
 <!-- gen:buildinfo:end -->
