@@ -16,8 +16,8 @@
 
 <!-- gen:snapshot:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=71e571a1">
-  <img alt="Profile snapshot" src="assets/stats-light.svg?v=71e571a1" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=50556fa3">
+  <img alt="Profile snapshot" src="assets/stats-light.svg?v=50556fa3" width="100%">
 </picture>
 <!-- gen:snapshot:end -->
 
@@ -43,7 +43,7 @@
 <!-- gen:focus:start -->
 - **[WhereAreMyTokens](https://github.com/Gerijacki/WhereAreMyTokens)** `Python` — Self-hosted analytics for Claude Code subscriptions: see where your tokens go, what they'd cost on the API, and what to automate to spend less. · latest `v0.4.0`
 
-<sub>451 commits · 94 pull requests · 1 review · 3 issues · 16 repositories created, last 12 months.</sub>
+<sub>453 commits · 95 pull requests · 1 review · 3 issues · 16 repositories created, last 12 months.</sub>
 <!-- gen:focus:end -->
 
 ### selected work
@@ -88,13 +88,13 @@
 
 <!-- gen:activity:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=3c03256c">
-  <img alt="Contribution activity, last 12 months" src="assets/activity-light.svg?v=3c03256c" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=974c9159">
+  <img alt="Contribution activity, last 12 months" src="assets/activity-light.svg?v=974c9159" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg?v=0119bd6a">
-  <img alt="Commit calendar, last 12 months" src="assets/heatmap-light.svg?v=0119bd6a" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg?v=57031f5d">
+  <img alt="Commit calendar, last 12 months" src="assets/heatmap-light.svg?v=57031f5d" width="100%">
 </picture>
 <!-- gen:activity:end -->
 
@@ -166,7 +166,7 @@
 
 [![build](https://github.com/Gerijacki/Gerijacki/actions/workflows/readme.yml/badge.svg)](https://github.com/Gerijacki/Gerijacki/actions/workflows/readme.yml) [![ci](https://github.com/Gerijacki/Gerijacki/actions/workflows/ci.yml/badge.svg)](https://github.com/Gerijacki/Gerijacki/actions/workflows/ci.yml) [![security](https://github.com/Gerijacki/Gerijacki/actions/workflows/security.yml/badge.svg)](https://github.com/Gerijacki/Gerijacki/actions/workflows/security.yml) [![health](https://github.com/Gerijacki/Gerijacki/actions/workflows/health.yml/badge.svg)](https://github.com/Gerijacki/Gerijacki/actions/workflows/health.yml)
 
-<sub>This page is a build artefact. Every card above is an SVG generated from the GitHub API by <a href="https://github.com/Gerijacki/Gerijacki/tree/main/src">this repository's own generator</a> and committed by <a href="https://github.com/Gerijacki/Gerijacki/blob/main/.github/workflows/readme.yml">a scheduled workflow</a> — no third-party widget services. Last generated 2026-12-30. Latest release <a href="https://github.com/Gerijacki/Gerijacki/releases/tag/v2026.12.30">v2026.12.30</a> (2026-12-30). More at <a href="https://www.gerardloriz.com">gerardloriz.com</a>.</sub>
+<sub>This page is a build artefact. Every card above is an SVG generated from the GitHub API by <a href="https://github.com/Gerijacki/Gerijacki/tree/main/src">this repository's own generator</a> and committed by <a href="https://github.com/Gerijacki/Gerijacki/blob/main/.github/workflows/readme.yml">a scheduled workflow</a> — no third-party widget services. Last generated 2026-12-31. Latest release <a href="https://github.com/Gerijacki/Gerijacki/releases/tag/v2026.12.30">v2026.12.30</a> (2026-12-30). More at <a href="https://www.gerardloriz.com">gerardloriz.com</a>.</sub>
 
 </div>
 <!-- gen:buildinfo:end -->
