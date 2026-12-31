@@ -64,12 +64,12 @@
 ### open source
 
 <!-- gen:opensource:start -->
-**17 merged pull requests** across 5 upstream projects.
+**19 merged pull requests** across 5 upstream projects.
 
 | Project | What it is | Language | Merged PRs |
 | :-- | :-- | :-- | --: |
+| **[pi-hole/pi-hole](https://github.com/pi-hole/pi-hole)** | Network-wide ad and tracker blocking via a DNS sinkhole, running on a Raspberry Pi or any Linux machine | Shell | 7 |
 | **[OpenNHP/opennhp](https://github.com/OpenNHP/opennhp)** | Lightweight, cryptography-powered zero-trust toolkit — the reference implementation of the CSA… | Go | 6 |
-| **[pi-hole/pi-hole](https://github.com/pi-hole/pi-hole)** | Network-wide ad and tracker blocking via a DNS sinkhole, running on a Raspberry Pi or any Linux machine | Shell | 5 |
 | **[projectdiscovery/subfinder](https://github.com/projectdiscovery/subfinder)** | Fast passive subdomain enumeration tool, widely used by penetration testers and bug bounty hunters | Go | 3 |
 | **[onionshare/onionshare](https://github.com/onionshare/onionshare)** | Securely and anonymously share files, host websites, and chat with friends using the Tor network | Python | 2 |
 | **[flipperdevices/flipper-application-catalog](https://github.com/flipperdevices/flipper-application-catalog)** | Official catalog of community-developed apps for the Flipper Zero multi-tool device | YAML | 1 |
@@ -166,7 +166,7 @@
 
 [![build](https://github.com/Gerijacki/Gerijacki/actions/workflows/readme.yml/badge.svg)](https://github.com/Gerijacki/Gerijacki/actions/workflows/readme.yml) [![ci](https://github.com/Gerijacki/Gerijacki/actions/workflows/ci.yml/badge.svg)](https://github.com/Gerijacki/Gerijacki/actions/workflows/ci.yml) [![security](https://github.com/Gerijacki/Gerijacki/actions/workflows/security.yml/badge.svg)](https://github.com/Gerijacki/Gerijacki/actions/workflows/security.yml) [![health](https://github.com/Gerijacki/Gerijacki/actions/workflows/health.yml/badge.svg)](https://github.com/Gerijacki/Gerijacki/actions/workflows/health.yml)
 
-<sub>This page is a build artefact. Every card above is an SVG generated from the GitHub API by <a href="https://github.com/Gerijacki/Gerijacki/tree/main/src">this repository's own generator</a> and committed by <a href="https://github.com/Gerijacki/Gerijacki/blob/main/.github/workflows/readme.yml">a scheduled workflow</a> — no third-party widget services. Last generated 2026-12-31. Latest release <a href="https://github.com/Gerijacki/Gerijacki/releases/tag/v2026.12.30">v2026.12.30</a> (2026-12-30). More at <a href="https://www.gerardloriz.com">gerardloriz.com</a>.</sub>
+<sub>This page is a build artefact. Every card above is an SVG generated from the GitHub API by <a href="https://github.com/Gerijacki/Gerijacki/tree/main/src">this repository's own generator</a> and committed by <a href="https://github.com/Gerijacki/Gerijacki/blob/main/.github/workflows/readme.yml">a scheduled workflow</a> — no third-party widget services. Last generated 2026-12-31. Latest release <a href="https://github.com/Gerijacki/Gerijacki/releases/tag/v2026.12.31">v2026.12.31</a> (2026-12-31). More at <a href="https://www.gerardloriz.com">gerardloriz.com</a>.</sub>
 
 </div>
 <!-- gen:buildinfo:end -->
